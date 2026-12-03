@@ -26,7 +26,9 @@ const audioFileSchema = z.object({
 })
 
 const transcribeSchema = z.object({
-    audio: audioFileSchema
+    audio: audioFileSchema,
+    // Opcional: vocabulario/contexto inicial do whisper (nomes proprios, termos tecnicos). Ate 1000 caracteres.
+    prompt: z.string().max(1000, 'Prompt deve ter no máximo 1000 caracteres').optional()
 })
 
 module.exports = { transcribeSchema }

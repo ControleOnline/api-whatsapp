@@ -1,5 +1,5 @@
 const logger = require('../utils/logger.js')
-const {transcribeAudio} = require("../lib/helpers/transcribeAudio");
+const {transcribeAudioLocal} = require("../lib/helpers/transcribeAudio");
 const {WHISPER_PORT, WHISPER_MODEL} = require("../utils/Env.js")
 
 const transcribe = async (req, res) => {
@@ -25,7 +25,8 @@ const transcribe = async (req, res) => {
             size: audio.size
         }
 
-        const texto = await transcribeAudio(media)
+        // Converte para WAV 16 kHz (o whisper-server nao le ogg/opus, webm, m4a...) e envia o prompt opcional.
+        const texto = await transcribeAudioLocal(media.data, media, req.body?.prompt)
 
         return res.status(200).json({
             transcription: texto

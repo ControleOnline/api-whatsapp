@@ -23,7 +23,15 @@ const convertToWav16k = async (inputPath) => {
     })
 }
 
-const transcribeAudioLocal = async (file, media) => {
+// prompt (opcional): vocabulario inicial do whisper (--prompt), melhora nomes proprios e termos tecnicos.
+const MAX_PROMPT_LENGTH = 1000
+
+const normalizePrompt = (prompt) => {
+    if (typeof prompt !== 'string') return ''
+    return prompt.replace(/\s+/g, ' ').trim().slice(0, MAX_PROMPT_LENGTH)
+}
+
+const transcribeAudioLocal = async (file, media, prompt) => {
     let transcribe = ''
 
     const pathFile = join(pathTmp, Date.now().toString() + "." + media.mimetype.split('/')[1].split(';')[0])
@@ -41,7 +49,7 @@ const transcribeAudioLocal = async (file, media) => {
             transcribe = await transcribeAudio({
                 name: 'audio.wav',
                 data: buffer
-            })
+            }, prompt)
 
             unlinkSync(audioConvert)
         }
@@ -54,7 +62,7 @@ const transcribeAudioLocal = async (file, media) => {
     return transcribe
 }
 
-const transcribeAudio = async (media) => {
+const transcribeAudio = async (media, prompt) => {
 
     const mimetype = mime.lookup(media.name)
 
@@ -70,6 +78,11 @@ const transcribeAudio = async (media) => {
             filename: media?.name || 'audio.mp3',
             contentType: mimetype
         })
+
+        const initialPrompt = normalizePrompt(prompt)
+        if (initialPrompt) {
+            form.append('prompt', initialPrompt)
+        }
 
         const response = await axios.post(
             `http://localhost:${WHISPER_PORT}/inference`,
@@ -87,4 +100,4 @@ const transcribeAudio = async (media) => {
     }
 }
 
-module.exports = { transcribeAudio, transcribeAudioLocal }
+module.exports = { transcribeAudio, transcribeAudioLocal, normalizePrompt }
