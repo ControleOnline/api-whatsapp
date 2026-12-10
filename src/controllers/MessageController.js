@@ -13,6 +13,7 @@ const sendTextMedia = async (req, res) => {
     videoUrl,
     audioUrl,
     documentUrl,
+    ptt,
   } = req.body
   const media = req.files
 
@@ -23,6 +24,7 @@ const sendTextMedia = async (req, res) => {
       content = await prepareMediaMessageContent({
         media: media.file,
         body: message,
+        ptt,
         publicUrls: {
           imageUrl,
           videoUrl,
@@ -41,15 +43,33 @@ const sendTextMedia = async (req, res) => {
     })
 
     if (sentMessage) {
-      return res.status(200).json({
+      const payload = {
         message: 'Mensagem enviada com sucesso',
-        engine: sentMessage.selectedEngine,
-        providerMessageId: sentMessage.providerMessageId,
-      })
+      }
+
+      if (typeof sentMessage === 'object') {
+        if (sentMessage.selectedEngine) {
+          payload.engine = sentMessage.selectedEngine
+        }
+        if (sentMessage.providerMessageId) {
+          payload.providerMessageId = sentMessage.providerMessageId
+        }
+      }
+
+      return res.status(200).json(payload)
     }
 
-    return res.status(400).json({ message: 'Não foi possível enviar a mensagem' })
+    return res.status(400).json({ message: 'Nao foi possivel enviar a mensagem' })
   } catch (error) {
+    if (error.code === 'session_not_ready') {
+      return res.status(503).json({
+        error: error.code,
+        message: error.message,
+        phone: error.phone,
+        detail: error.message,
+        baileys_state: error.state,
+      })
+    }
     return res.status(400).json({
       message: error.message || 'Erro ao enviar mensagem',
     })
