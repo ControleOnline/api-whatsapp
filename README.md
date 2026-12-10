@@ -71,6 +71,7 @@ Observações operacionais:
 - a engine `webjs` encaminha a mesma chamada `POST /messages/:phone` para um serviço remoto configurado em `WEBJS_API_URL`;
 - a engine `meta` aceita texto puro imediatamente e mídia por URL pública (`imageUrl`, `videoUrl`, `audioUrl`, `documentUrl`), conforme as exigências da API oficial;
 - quando a requisição tiver upload de mídia e puder cair na engine `meta`, envie também a URL pública correspondente no mesmo request para que o roteador preserve compatibilidade entre as engines.
+- áudio em `POST /messages/:phone`: OGG/Opus/WebM (ou nome com `audio-recording`) é convertido e enviado como nota de voz (`ptt: true`); o campo opcional `ptt` (`true`/`false`) força o comportamento — ex.: `ptt=true` para MP3 de TTS, `ptt=false` para mandar o OGG como arquivo.
 
 ## Rotas Disponíveis
 
