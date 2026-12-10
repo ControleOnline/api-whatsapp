@@ -11,6 +11,20 @@ const ValidaNumeros = z.string().refine(
   { message: 'Numero Invalido' },
 )
 
+const ValidaNumeroOpcional = z
+  .string()
+  .optional()
+  .default('5')
+  .transform((v) => {
+    const numero = Number(v)
+
+    if (isNaN(numero) || v?.length === 0) {
+      throw new Error('Numero Invalido')
+    }
+
+    return numero
+  })
+
 const ValidaWaVersion = z
   .string()
   .optional()
