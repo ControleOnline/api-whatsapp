@@ -71,13 +71,15 @@ Observações operacionais:
 - a engine `webjs` encaminha a mesma chamada `POST /messages/:phone` para um serviço remoto configurado em `WEBJS_API_URL`;
 - a engine `meta` aceita texto puro imediatamente e mídia por URL pública (`imageUrl`, `videoUrl`, `audioUrl`, `documentUrl`), conforme as exigências da API oficial;
 - quando a requisição tiver upload de mídia e puder cair na engine `meta`, envie também a URL pública correspondente no mesmo request para que o roteador preserve compatibilidade entre as engines.
+- áudio em `POST /messages/:phone`: OGG/Opus/WebM (ou nome com `audio-recording`) é convertido e enviado como nota de voz (`ptt: true`); o campo opcional `ptt` (`true`/`false`) força o comportamento — ex.: `ptt=true` para MP3 de TTS, `ptt=false` para mandar o OGG como arquivo.
 
 ## Rotas Disponíveis
 
 #### Sessões (`/sessions`)
 - `GET /`: obtém todas as sessões.
 - `GET /qrcode/:telefone`: obtém o QR Code para conectar uma sessão.
-- `POST /start`: inicia uma nova sessão do WhatsApp.
+- `POST /start`: inicia uma nova sessão do WhatsApp (201 com `status: STARTING` até a sessão abrir).
+- `GET /:telefone/status`: estado real da sessão (`not_loaded`, `connecting`, `open`, `close`, `logged_out`) e `ready`. `POST /messages/:phone` devolve **503** `session_not_ready` quando a sessão não está aberta.
 - `POST /add-webhook`: adiciona um webhook para uma sessão.
 - `DELETE /remove`: remove uma sessão.
 

@@ -13,6 +13,7 @@ const sendTextMedia = async (req, res) => {
     videoUrl,
     audioUrl,
     documentUrl,
+    ptt,
   } = req.body
   const media = req.files
 
@@ -23,6 +24,7 @@ const sendTextMedia = async (req, res) => {
       content = await prepareMediaMessageContent({
         media: media.file,
         body: message,
+        ptt,
         publicUrls: {
           imageUrl,
           videoUrl,
@@ -50,6 +52,15 @@ const sendTextMedia = async (req, res) => {
 
     return res.status(400).json({ message: 'Não foi possível enviar a mensagem' })
   } catch (error) {
+    if (error.code === 'session_not_ready') {
+      return res.status(503).json({
+        error: error.code,
+        message: error.message,
+        phone: error.phone,
+        detail: error.message,
+        baileys_state: error.state,
+      })
+    }
     return res.status(400).json({
       message: error.message || 'Erro ao enviar mensagem',
     })

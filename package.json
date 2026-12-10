@@ -1,13 +1,13 @@
 {
   "name": "api",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "main": "src/server.js",
   "type": "commonjs",
   "scripts": {
     "dev": "node --watch ./src/server.js",
     "start": "node ./src/server.js",
     "lint": "eslint --ext .js src --fix",
-    "test:engines": "node --test src/tests/engineRouter.test.js src/tests/metaEngine.test.js"
+    "test:engines": "node --test src/tests/engineRouter.test.js src/tests/metaEngine.test.js src/tests/prepareMediaMessageContent.test.js"
   },
   "keywords": [],
   "author": "",
