@@ -1,0 +1,18 @@
+{
+  "version": "1.2.1",
+  "rc": 1,
+  "branch": "rc/1.2.1-rc.1",
+  "baseMaster": "e14bade2822a538791116e22607189186d94424f",
+  "baseTag": "",
+  "tasks": [
+    59,
+    55,
+    54,
+    58
+  ],
+  "taskRepository": "ControleOnline/api-whatsapp",
+  "frozen": true,
+  "repositories": {
+    "ControleOnline/api-whatsapp": "ef1d0038ff4296893f71b97fbbb9e4edf8833f1e"
+  }
+}
