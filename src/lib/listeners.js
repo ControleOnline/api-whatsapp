@@ -6,6 +6,7 @@ const env = require('../utils/Env.js')
 const { enqueueWebhookDelivery } = require('./queue/rabbitmq.js')
 const { readFileSync, writeFileSync } = require('fs')
 const slugfy = require('../utils/slugfy.js')
+const { markAudioPlayed } = require('./helpers/markAudioPlayed.js')
 
 const sendWebhook = async (webhookUrl, data) => {
   try {
@@ -71,6 +72,9 @@ const baileysMessageListeners = (wbot, phone) => {
         if (!env.FROMME && message.key.fromMe) continue
 
         const messageData = await prepareMessageData(message, wbot)
+        if (messageData?.content?.transcribe && index === 0) {
+          await markAudioPlayed(wbot, message)
+        }
         if (messageData)
           await sendWebhook(webhookUrl, {
             id: messageData.messageid,
