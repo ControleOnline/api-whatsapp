@@ -33,6 +33,33 @@ registry.register('sessionIndexSchema', z.array(z.object({
     phone: z.string(),
 })))
 
+sessionRoutes.get('/:phone/status', isAuth, SessionController.status)
+
+registry.registerPath({
+    method: 'get',
+    path: '/sessions/{phone}/status',
+    tags: ['Sessions'],
+    security: [{ bearerAuth: [] }],
+    request: {
+        params: z.object({ phone: z.string().openapi({ example: '5599999999999' }) }),
+    },
+    responses: {
+        200: {
+            description: 'Estado real da sessão Baileys (not_loaded, connecting, open, close, logged_out)',
+            content: {
+                'application/json': {
+                    schema: z.object({
+                        phone: z.string(),
+                        state: z.string(),
+                        ready: z.boolean(),
+                        qr: z.string().nullable(),
+                    }).openapi({ example: { phone: '5599999999999', state: 'open', ready: true, qr: null } })
+                }
+            }
+        }
+    }
+})
+
 sessionRoutes.post(
   '/start',
   isAuth,
