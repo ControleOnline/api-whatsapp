@@ -52,6 +52,9 @@ registry.registerPath({
         },
       },
     },
+    503: {
+      description: 'Sessão do número de origem não está pronta (error: session_not_ready, baileys_state)',
+    },
     400: {
       description: 'Erro ao enviar mensagem',
       content: {

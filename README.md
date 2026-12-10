@@ -78,7 +78,8 @@ Observações operacionais:
 #### Sessões (`/sessions`)
 - `GET /`: obtém todas as sessões.
 - `GET /qrcode/:telefone`: obtém o QR Code para conectar uma sessão.
-- `POST /start`: inicia uma nova sessão do WhatsApp.
+- `POST /start`: inicia uma nova sessão do WhatsApp (201 com `status: STARTING` até a sessão abrir).
+- `GET /:telefone/status`: estado real da sessão (`not_loaded`, `connecting`, `open`, `close`, `logged_out`) e `ready`. `POST /messages/:phone` devolve **503** `session_not_ready` quando a sessão não está aberta.
 - `POST /add-webhook`: adiciona um webhook para uma sessão.
 - `DELETE /remove`: remove uma sessão.
 

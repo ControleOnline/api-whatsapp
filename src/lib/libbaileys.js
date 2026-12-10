@@ -39,6 +39,17 @@ const getWbot = (phone) => {
   return sessions[sessionIndex]
 }
 
+/**
+ * Estado real da sessão Baileys: not_loaded | connecting | open | close | logged_out.
+ */
+const getSessionState = (phone) => {
+  const wbot = getWbot(phone)
+  if (!wbot) return 'not_loaded'
+  if (wbot.connectionState === 'open' && wbot.user) return 'open'
+  if (wbot.connectionState === 'open') return 'connecting'
+  return wbot.connectionState || 'connecting'
+}
+
 const removeWbot = async (phone) => {
   const sessionIndex = sessions.findIndex((s) => s.phone === phone)
   if (sessionIndex !== -1) {
@@ -139,9 +150,13 @@ const initBaileysSocket = async (phone) => {
       })
 
       sock.phone = phone
+      sock.connectionState = 'connecting'
 
       sock.ev.on('connection.update', async (update) => {
         const { connection, lastDisconnect, qr, isOnline } = update
+
+        if (connection) sock.connectionState = connection
+        if (isOnline || update?.receivedPendingNotifications) sock.connectionState = 'open'
 
         sock.phone = phone
 
@@ -197,6 +212,7 @@ const initBaileysSocket = async (phone) => {
           const shouldReconnect = code !== DisconnectReason.loggedOut
 
           if (!shouldReconnect) {
+            sock.connectionState = 'logged_out'
             try {
               await removeWbot(phone)
               logger.info(`Conexão: ${phone} encerrada.`)
@@ -226,4 +242,4 @@ const initBaileysSocket = async (phone) => {
   })
 }
 
-module.exports = { getWbot, initBaileysSocket, removeWbot, store }
+module.exports = { getWbot, getSessionState, initBaileysSocket, removeWbot, store }
