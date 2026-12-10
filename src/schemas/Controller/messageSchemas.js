@@ -19,6 +19,7 @@ const sendMediaSchema = z.object({
   number: z.string(),
   file: fileSchema,
   message: z.string().optional(),
+  ptt: z.union([z.boolean(), z.string()]).optional(),
   ...publicMediaUrlFields,
 })
 
