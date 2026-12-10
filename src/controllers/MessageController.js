@@ -1,7 +1,7 @@
 const {
   prepareMediaMessageContent,
 } = require('../lib/helpers/prepareMediaMessageContent.js')
-const { enqueueOutboundMessage } = require('../lib/queue/rabbitmq.js')
+const sendMessage = require('../lib/helpers/sendMessage.js')
 const GetAllUnreadMessages = require('../lib/helpers/unreadMessages')
 
 const sendTextMedia = async (req, res) => {
@@ -34,7 +34,7 @@ const sendTextMedia = async (req, res) => {
       content = { text: message }
     }
 
-    const sentMessage = await enqueueOutboundMessage({
+    const sentMessage = await sendMessage({
       phone,
       number,
       content,
