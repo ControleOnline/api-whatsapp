@@ -1,5 +1,6 @@
 const {
   getWbot,
+  getSessionState,
   initBaileysSocket,
   removeWbot,
 } = require('../lib/libbaileys.js')
@@ -43,7 +44,21 @@ const store = async (req, res) => {
   await sleep(1)
   return res.status(201).json({
     message: 'Sessão criada com sucesso',
+    status: getSessionState(phone) === 'open' ? 'CONNECTED' : 'STARTING',
     qr: session.qr,
+  })
+}
+
+const status = async (req, res) => {
+  const { phone } = req.params
+  const wbot = getWbot(phone)
+  const state = getSessionState(phone)
+
+  return res.status(200).json({
+    phone,
+    state,
+    ready: state === 'open',
+    qr: state === 'open' ? null : wbot?.qr || null,
   })
 }
 
@@ -80,4 +95,4 @@ const addWebhook = async (req, res) => {
   res.status(200).json({ message: 'Webhook adicionado com sucesso' })
 }
 
-module.exports = { index, store, addWebhook, remove }
+module.exports = { index, store, status, addWebhook, remove }
