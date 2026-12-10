@@ -81,6 +81,17 @@ const envSchema = z
     RABBITMQ_WEBHOOK_QUEUE: z.string().optional().default('whatsapp.webhooks'),
     RABBITMQ_OUTBOUND_QUEUE: z.string().optional().default('whatsapp.outbound'),
     RABBITMQ_PREFETCH: ValidaNumeroOpcional,
+    MESSAGE_ENGINES: z.string().default('baileys=100'),
+    MESSAGE_ENGINE_STRATEGY: engineStrategySchema,
+    WEBJS_API_URL: z.string().url().optional(),
+    WEBJS_API_KEY: z.string().optional(),
+    META_API_VERSION: z.string().default('v22.0'),
+    META_PHONE_NUMBER_ID: z.string().optional(),
+    META_ACCESS_TOKEN: z.string().optional(),
+    META_MARK_AS_READ: z
+      .string()
+      .optional()
+      .transform((value) => parseBoolean(value, true)),
     STORAGE_DRIVER: storageDriverSchema,
     STORAGE_PREFIX: z.string().default('api-whatsapp'),
     REDIS_URL: z.string().optional(),
