@@ -3,7 +3,7 @@ name: Manager Worker
 on:
   workflow_dispatch:
 
-# PAUSA CTO ControleOnline/agents-mcp#201 (2026-08-29)
+# PAUSA CTO ControleOnline/agents-brain-community#201 (2026-08-29)
 # Trigger original desativado: push em master, dev, staging.
 
 permissions:
@@ -16,4 +16,4 @@ jobs:
     name: Manager — paused
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Manager Worker paused by ControleOnline/agents-mcp#201"
+      - run: echo "Manager Worker paused by ControleOnline/agents-brain-community#201"

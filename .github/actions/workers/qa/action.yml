@@ -1,5 +1,5 @@
 name: QA Worker
-description: Assign Copilot as QA — single link to agents-mcp
+description: Assign Copilot as QA — single link to agents-brain-community
 inputs:
   gh_token:
     required: true
@@ -21,7 +21,7 @@ runs:
         set -euo pipefail
         CUSTOM_INSTRUCTIONS='Atue 100% como QA do ControleOnline.
 Leia e siga OBRIGATORIAMENTE a fonte canônica única:
-https://raw.githubusercontent.com/ControleOnline/agents-mcp/master/agents/roles/qa/agent.md'
+https://raw.githubusercontent.com/ControleOnline/agents-brain-community/master/agents/roles/qa/agent.md'
 
         gh issue edit "$ISSUE" --repo "$REPO" --add-label "agent:qa" || true
 
@@ -41,4 +41,4 @@ https://raw.githubusercontent.com/ControleOnline/agents-mcp/master/agents/roles/
         EOFINNER
 
         gh issue comment "$ISSUE" --repo "$REPO" --body \
-          "Manager Worker → **QA**. Fonte: agents-mcp/agents/roles/qa/agent.md"
+          "Manager Worker → **QA**. Fonte: agents-brain-community/agents/roles/qa/agent.md"

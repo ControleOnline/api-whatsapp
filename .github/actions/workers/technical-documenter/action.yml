@@ -1,5 +1,5 @@
 name: Technical Documenter Worker
-description: Assign Copilot as technical-documenter — rules live only in agents-mcp
+description: Assign Copilot as technical-documenter — rules live only in agents-brain-community
 inputs:
   gh_token:
     required: true
@@ -19,14 +19,14 @@ runs:
         BASE: ${{ inputs.base_branch }}
       run: |
         set -euo pipefail
-        # Regras 100% no agents-mcp — não copiar checklist/labels aqui
+        # Regras 100% no agents-brain-community — não copiar checklist/labels aqui
         CUSTOM_INSTRUCTIONS='Atue 100% como technical-documenter do ControleOnline.
 Leia e siga OBRIGATORIAMENTE (fonte canônica única):
-https://raw.githubusercontent.com/ControleOnline/agents-mcp/master/agents/roles/technical-documenter/agent.md
+https://raw.githubusercontent.com/ControleOnline/agents-brain-community/master/agents/roles/technical-documenter/agent.md
 
 Também leia:
-https://raw.githubusercontent.com/ControleOnline/agents-mcp/master/agents/skills/shared/operations/copilot-cooperation.md
-https://raw.githubusercontent.com/ControleOnline/agents-mcp/master/agents/skills/by-role/technical-documenter/README.md
+https://raw.githubusercontent.com/ControleOnline/agents-brain-community/master/agents/skills/shared/operations/copilot-cooperation.md
+https://raw.githubusercontent.com/ControleOnline/agents-brain-community/master/agents/skills/by-role/technical-documenter/README.md
 
 Não use regras embutidas neste assignment; a fonte acima prevalece.'
 
@@ -48,4 +48,4 @@ Não use regras embutidas neste assignment; a fonte acima prevalece.'
         EOFINNER
 
         gh issue comment "$ISSUE" --repo "$REPO" --body \
-          "Manager Worker → **technical-documenter**. Fonte: agents-mcp/agents/roles/technical-documenter/agent.md"
+          "Manager Worker → **technical-documenter**. Fonte: agents-brain-community/agents/roles/technical-documenter/agent.md"
