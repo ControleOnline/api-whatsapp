@@ -1,5 +1,5 @@
 name: Security Worker
-description: Assign Copilot as Security — single link to agents-mcp
+description: Assign Copilot as Security — single link to agents-brain-community
 inputs:
   gh_token:
     required: true
@@ -21,7 +21,7 @@ runs:
         set -euo pipefail
         CUSTOM_INSTRUCTIONS='Atue 100% como Security do ControleOnline.
 Leia e siga OBRIGATORIAMENTE a fonte canônica única:
-https://raw.githubusercontent.com/ControleOnline/agents-mcp/master/agents/roles/security/agent.md'
+https://raw.githubusercontent.com/ControleOnline/agents-brain-community/master/agents/roles/security/agent.md'
 
         gh issue edit "$ISSUE" --repo "$REPO" --add-label "agent:security" || true
 
@@ -41,4 +41,4 @@ https://raw.githubusercontent.com/ControleOnline/agents-mcp/master/agents/roles/
         EOFINNER
 
         gh issue comment "$ISSUE" --repo "$REPO" --body \
-          "Manager Worker → **Security**. Fonte: agents-mcp/agents/roles/security/agent.md"
+          "Manager Worker → **Security**. Fonte: agents-brain-community/agents/roles/security/agent.md"

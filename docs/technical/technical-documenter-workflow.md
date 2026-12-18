@@ -10,7 +10,7 @@ Documentar a automação que garante trilha documental no GitHub quando há push
 - workflow orquestrador: `.github/workflows/manager-worker.yml`
 - composite action: `.github/actions/workers/technical-documenter`
 - branches monitoradas: `master`, `dev`, `staging`
-- papel acionado: `technical-documenter` (fonte canônica em `agents-mcp`)
+- papel acionado: `technical-documenter` (fonte canônica em `agents-brain-community`)
 
 ## Histórico
 
@@ -38,7 +38,7 @@ flowchart TD
     D --> F[Add label agent:technical-documenter]
     F --> G[Assign Copilot + agent_assignment]
     G --> H[Comentário de handoff na issue]
-    H --> I[Papel technical-documenter executa conforme agents-mcp]
+    H --> I[Papel technical-documenter executa conforme agents-brain-community]
 ```
 
 ## Etapas operacionais
@@ -55,12 +55,12 @@ O composite `./.github/actions/workers/manager`:
 Quando `run_docs=true`, o job:
 
 1. adiciona label `agent:technical-documenter` na issue;
-2. atribui `copilot-swe-agent[bot]` com `agent_assignment` (target_repo, base_branch, custom_instructions apontando 100% para a fonte canônica em agents-mcp);
+2. atribui `copilot-swe-agent[bot]` com `agent_assignment` (target_repo, base_branch, custom_instructions apontando 100% para a fonte canônica em agents-brain-community);
 3. comenta o handoff na issue.
 
 **Regras de conteúdo e labels de conclusão (`agent:technical-documenter:done`) vivem exclusivamente em:**
 
-- `https://raw.githubusercontent.com/ControleOnline/agents-mcp/master/agents/roles/technical-documenter/agent.md`
+- `https://raw.githubusercontent.com/ControleOnline/agents-brain-community/master/agents/roles/technical-documenter/agent.md`
 - skills referenciadas pelo papel
 
 O composite **não** embute checklist de documentação; apenas prepara o assignment.
@@ -94,13 +94,13 @@ Requer secret `GH_TOKEN` (ou equivalente) com escopo para issues/assignees.
 ## Limites operacionais
 
 - O composite só prepara labels + assignment; não gera conteúdo de wiki nem aplica `:done`.
-- Fonte de verdade do papel: **agents-mcp** (não duplicar regras no repositório de produto).
+- Fonte de verdade do papel: **agents-brain-community** (não duplicar regras no repositório de produto).
 - Wiki do módulo permanece fonte primária de leitura humana; `docs/technical/` é espelho versionado / fallback.
 
 ## Referências
 
 - Workflow: `.github/workflows/manager-worker.yml`
 - Action: `.github/actions/workers/technical-documenter/action.yml`
-- Papel canônico: [technical-documenter/agent.md](https://github.com/ControleOnline/agents-mcp/blob/master/agents/roles/technical-documenter/agent.md)
+- Papel canônico: [technical-documenter/agent.md](https://github.com/ControleOnline/agents-brain-community/blob/master/agents/roles/technical-documenter/agent.md)
 - Issue documental original (legado): #31
 - PR de espelho (conteúdo base, base desatualizada): #32
