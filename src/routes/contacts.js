@@ -128,4 +128,39 @@ registry.registerPath({
 })
 registry.register('getProfilePictureSchema', ContactSchemas.getProfilePictureSchema)
 
+contactsRoutes.get('/:phone/catalog/:number', isAuth, ContactController.getCatalog)
+
+registry.registerPath({
+    method: 'get',
+    path: '/contacts/{phone}/catalog/{number}',
+    tags: ['Contacts'],
+    security: [{ bearerAuth: [] }],
+    request: {
+        params: z.object({
+            phone: z.string().openapi({ example: '5599999999999' }),
+            number: z.string().openapi({ example: '5588888888888' })
+        })
+    },
+    responses: {
+        200: {
+            description: 'Produtos do catálogo do contato',
+            content: {
+                'application/json': { schema: z.object({ products: z.array(z.object({ id: z.string(), name: z.string(), price: z.number(), currency: z.string() })) }) }
+            }
+        },
+        400: {
+            description: 'Não foi possível obter o catálogo.',
+            content: {
+                'application/json': { schema: responseMessageSchema.openapi({ example: { message: 'Não foi possível obter o catálogo.' } }) }
+            }
+        },
+        404: {
+            description: 'remoteJid invalido',
+            content: {
+                'application/json': { schema: responseMessageSchema.openapi({ example: { message: 'remoteJid invalido' } }) }
+            }
+        }
+    }
+})
+
 module.exports = contactsRoutes
