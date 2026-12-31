@@ -86,4 +86,29 @@ const getProfilePicture = async (req, res) => {
   }
 }
 
-module.exports = { list, getProfilePicture, checkContact }
+// Public product catalog of a WhatsApp Business account. Read only: nothing is sent to the contact.
+const getCatalog = async (req, res) => {
+  const { phone, number } = req.params
+  const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 500, 1), 1000)
+
+  try {
+    const wbot = getWbot(phone)
+    if (!wbot) {
+      return res.status(400).json({ message: 'Sessão não encontrada.' })
+    }
+
+    const validNumber = await wbot.onWhatsApp(number.replace(/\D/g, ''))
+    if (!validNumber || validNumber.length === 0) {
+      return res.status(404).json({ message: 'remoteJid invalido' })
+    }
+
+    const { products } = await wbot.getCatalog(validNumber[0].jid, limit)
+
+    return res.status(200).json({ products })
+  } catch (error) {
+    logger.error(`Could not get catalog. ${error}`)
+    return res.status(400).json({ message: 'Não foi possível obter o catálogo.' })
+  }
+}
+
+module.exports = { list, getProfilePicture, checkContact, getCatalog }
